@@ -22,6 +22,9 @@ jobs:
       - run: npm run build
       - run: npx cap init "Chor Police Chaser" com.chorpolice.chaser --web-dir=dist || true
       - run: npx cap add android || true
+      - run: mkdir -p resources && cp chaser-icon.png.png resources/icon.png || cp chaser-icon.png resources/icon.png || cp icon.png resources/icon.png || true
+      - run: npm install @capacitor/assets --legacy-peer-deps
+      - run: npx @capacitor/assets generate || true
       - run: npx cap sync android || true
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: softprops/action-gh-release@v2
